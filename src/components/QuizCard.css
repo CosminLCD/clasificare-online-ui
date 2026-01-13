@@ -1,0 +1,27 @@
+/* src/components/QuizCard.css */
+.quiz-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s;
+}
+.quiz-card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.quiz-card h3 {
+    margin-top: 0;
+}
+.start-button {
+    display: inline-block;
+    background-color: #5b5bff;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.start-button:hover {
+    background-color: #4a4a8c;
+}

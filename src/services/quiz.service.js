@@ -22,10 +22,31 @@ const submitQuiz = (quizId, submissionPayload) => {
     return axios.post(API_URL + `/${quizId}/submit`, submissionPayload, { headers: authHeader() });
 };
 
-const QuizService = {
-    getAllQuizzes,
-    getQuizForPlay,
-    submitQuiz, // Adaugă la export
+
+const createQuiz = (quizData) => {
+    return axios.post(API_URL, quizData, { headers: authHeader() });
 };
 
+const deleteQuiz = (quizId) => {
+    return axios.delete(API_URL + quizId, { headers: authHeader() });
+};
+
+const getQuizById = (quizId) => {
+    return axios.get(API_URL + quizId, { headers: authHeader() });
+};
+
+const addQuestionToQuiz = (quizId, questionData) => {
+    return axios.post(API_URL + `${quizId}/questions`, questionData, { headers: authHeader() });
+};
+
+const QuizService = {
+    // ...
+    createQuiz,
+    deleteQuiz,
+    getAllQuizzes,
+    getQuizForPlay,
+    submitQuiz, //
+    getQuizById,
+    addQuestionToQuiz
+};
 export default QuizService;
