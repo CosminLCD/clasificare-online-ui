@@ -24,19 +24,37 @@ const submitQuiz = (quizId, submissionPayload) => {
 
 
 const createQuiz = (quizData) => {
-    return axios.post(API_URL, quizData, { headers: authHeader() });
+    return axios.post(API_URL, quizData, { headers: authHeader() })
+        .catch(error => {
+            console.error('Create Quiz Error:', error.response?.data || error.message);
+            throw error;
+        });
 };
 
 const deleteQuiz = (quizId) => {
-    return axios.delete(API_URL + quizId, { headers: authHeader() });
+    return axios.delete(API_URL + '/' + quizId, { headers: authHeader() });
 };
 
 const getQuizById = (quizId) => {
-    return axios.get(API_URL + quizId, { headers: authHeader() });
+    return axios.get(API_URL + '/' + quizId, { headers: authHeader() });
 };
 
 const addQuestionToQuiz = (quizId, questionData) => {
-    return axios.post(API_URL + `${quizId}/questions`, questionData, { headers: authHeader() });
+    return axios.post(API_URL + `/${quizId}/questions`, questionData, { headers: authHeader() });
+};
+const updateQuestion = (questionId, questionData) => {
+    return axios.put(`http://localhost:8080/api/quizzes/questions/${questionId}`, questionData, { headers: authHeader() });
+};
+
+const deleteQuestion = (questionId) => {
+    return axios.delete(`http://localhost:8080/api/quizzes/questions/${questionId}`, { headers: authHeader() });
+};
+const getAllResults = () => {
+    return axios.get(API_URL + '/results', { headers: authHeader() });
+};
+
+const deleteAllResults = () => {
+    return axios.delete(API_URL + '/results', { headers: authHeader() });
 };
 
 const QuizService = {
@@ -47,6 +65,10 @@ const QuizService = {
     getQuizForPlay,
     submitQuiz, //
     getQuizById,
-    addQuestionToQuiz
+    addQuestionToQuiz,
+    updateQuestion,
+    deleteQuestion,
+    getAllResults,
+    deleteAllResults
 };
 export default QuizService;

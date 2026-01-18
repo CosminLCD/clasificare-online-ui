@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import QuizService from '../services/quiz.service';
+import './QuizPage.css';
 
 const QuizPage = () => {
     const { id } = useParams();
@@ -65,37 +66,57 @@ const QuizPage = () => {
 
 
     if (loading) {
-        return <div>Loading quiz...</div>;
+        return (
+            <div className="loading-container">
+                <div className="loading-spinner"></div>
+                <p>Loading quiz...</p>
+            </div>
+        );
     }
 
     if (error) {
-        return <div style={{ color: 'red' }}>Error: {error}</div>;
+        return (
+            <div className="error-container">
+                <div className="error-icon">⚠️</div>
+                <div className="error-message">Error: {error}</div>
+            </div>
+        );
     }
 
     return (
-        <div>
-            <h1>Taking Quiz #{id}</h1>
-            <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }}>
-                {questions.map((question) => (
-                    <div key={question.id} style={{ margin: '20px 0' }}>
-                        <h3>{question.text}</h3>
-                        {question.answers.map((answer) => (
-                            <div key={answer.id}>
-                                <input
-                                    type="radio"
-                                    id={`q${question.id}-a${answer.id}`}
-                                    name={`question-${question.id}`}
-                                    value={answer.id}
-                                    onChange={() => handleAnswerSelect(question.id, answer.id)}
-                                    checked={selectedAnswers[question.id] === answer.id}
-                                />
-                                <label htmlFor={`q${question.id}-a${answer.id}`}>{answer.text}</label>
+        <div className="quiz-page">
+            <div className="quiz-header">
+                <h1>Quiz Time! 📝</h1>
+            </div>
+            <div className="quiz-container">
+                <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }}>
+                    {questions.map((question, index) => (
+                        <div key={question.id} className="question-card">
+                            <div className="question-number">Question {index + 1} of {questions.length}</div>
+                            <h3 className="question-text">{question.text}</h3>
+                            <div className="answers-list">
+                                {question.answers.map((answer) => (
+                                    <div 
+                                        key={answer.id} 
+                                        className={`answer-option ${selectedAnswers[question.id] === answer.id ? 'selected' : ''}`}
+                                    >
+                                        <input
+                                            type="radio"
+                                            id={`q${question.id}-a${answer.id}`}
+                                            name={`question-${question.id}`}
+                                            value={answer.id}
+                                            onChange={() => handleAnswerSelect(question.id, answer.id)}
+                                            checked={selectedAnswers[question.id] === answer.id}
+                                        />
+                                        <label htmlFor={`q${question.id}-a${answer.id}`}>{answer.text}</label>
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </div>
-                ))}
-                <button type="submit">Submit Quiz</button>
-            </form>
+                        </div>
+                    ))}
+                    <button type="submit" className="submit-button">Submit Quiz</button>
+                </form>
+            </div>
         </div>
     );
 };

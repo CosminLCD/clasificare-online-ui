@@ -29,16 +29,22 @@ const HomePage = () => {
 
     // Acum urmează partea de afișare (JSX) din a doua versiune
     return (
-        <div>
-            <h2>Available Quizzes</h2>
-            {error && <p style={{ color: 'red' }}>{error}</p>}
+        <div className="home-page">
+            <div className="home-header">
+                <h2>Available Quizzes</h2>
+                <p>Choose a quiz to test your knowledge! 📚</p>
+            </div>
+            {error && <div className="error-message">{error}</div>}
             <div className="quiz-list">
                 {quizzes.length > 0 ? (
                     quizzes.map((quiz) => (
                        <QuizCard key={quiz.id} quiz={quiz} />
                     ))
                 ) : (
-                    <p>No quizzes available at the moment.</p>
+                    <div className="no-quizzes">
+                        <div className="no-quizzes-icon">📝</div>
+                        <p>No quizzes available at the moment.</p>
+                    </div>
                 )}
             </div>
         </div>
